@@ -18,11 +18,29 @@ header{display:flex;align-items:center;gap:22px;margin:10px 0 18px}h1{margin:0;t
 .cube i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.4rem;background:#b8410e;color:#fff;border:2px solid #ffd2a8;transform:translateZ(26px)}
 .cube i:nth-child(2){transform:rotateY(90deg) translateZ(26px);background:#8c300a}.cube i:nth-child(3){transform:rotateY(180deg) translateZ(26px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(26px);background:#8c300a}
 @keyframes turn{from{transform:rotateX(-20deg) rotateY(-325deg)}}
-.details{grid-column:1/-1;border-top:1px solid var(--line);margin-top:10px;padding:12px 4px 2px}.details h3{margin:0 0 8px}.details h4{margin:12px 0 4px}.details ul{padding-left:20px}.details li{margin:5px 0}.details h5{font-size:.98rem;margin:10px 0 3px}.syllabus-topics{border-left:3px solid var(--line);padding-left:12px;margin:8px 0}.syllabus-topics section{margin:8px 0 14px}.details h4{padding-top:5px;border-top:1px solid var(--line)}.notice{padding:10px;border-left:3px solid var(--hot);background:var(--bg);border-radius:6px;font-size:.9rem} .details a{overflow-wrap:anywhere}.status{padding:8px 10px;background:var(--bg);border-radius:8px;font-size:.88rem}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;border:1px solid var(--line);padding:7px}#list{perspective:900px}
-article{border:1px solid var(--line);border-radius:18px;margin-bottom:20px;box-shadow:0 7px 0 var(--line),0 18px 24px #0003;transform:rotateX(4deg);transition:transform .2s}
-article:hover,article:focus-within{transform:rotateX(0) translateY(-4px)}
-.n{align-self:start;background:var(--bg);border-radius:14px;padding:12px 2px;box-shadow:inset 0 3px 8px #0003}
-button,a.b{background:var(--card);box-shadow:0 4px 0 var(--line)}button:active,a.b:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.details{grid-column:1/-1;border-top:1px solid var(--line);margin-top:10px;padding:12px 4px 2px}.details h3{margin:0 0 8px}.details h4{margin:12px 0 4px}.details ul{padding-left:20px}.details li{margin:5px 0}.details h5{font-size:.98rem;margin:10px 0 3px}.syllabus-topics{border-left:3px solid var(--line);padding-left:12px;margin:8px 0}.syllabus-topics section{margin:8px 0 14px}.details h4{padding-top:5px;border-top:1px solid var(--line)}.notice{padding:10px;border-left:3px solid var(--hot);background:var(--bg);border-radius:6px;font-size:.9rem} .details a{overflow-wrap:anywhere}.status{padding:8px 10px;background:var(--bg);border-radius:8px;font-size:.88rem}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;border:1px solid var(--line);padding:7px}/* Flat, stable layout: no perspective, rotation or decorative 3-D effects. */
+#list{perspective:none}
+article{border:1px solid var(--line);border-radius:14px;margin-bottom:16px;box-shadow:0 2px 8px #0000000d;transform:none;transition:none;min-width:0}
+article:hover,article:focus-within{transform:none}
+.n{align-self:start;background:var(--bg);border-radius:10px;padding:12px 2px;box-shadow:none}
+button,a.b{background:var(--card);box-shadow:none}button:active,a.b:active{transform:none;box-shadow:none}
+header{gap:14px}
+h1{text-shadow:none}
+.cube{animation:none;transform:none;transform-style:flat}
+.cube i{transform:none;border-radius:8px}
+.cube i:nth-child(n+2){display:none}
+@media(max-width:520px){
+ main{padding:16px 12px 44px}
+ header{gap:10px;align-items:center}
+ h1{font-size:clamp(1.8rem,9vw,2.3rem);overflow-wrap:anywhere}
+ .cube{width:42px;height:42px}
+ article{grid-template-columns:58px minmax(0,1fr);gap:9px;padding:11px}
+ .n{font-size:1.8rem;padding:10px 2px}
+ .act{gap:6px}
+ button,a.b{max-width:100%;white-space:normal}
+ #dashboard>div:first-of-type{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .details{min-width:0;overflow-wrap:anywhere}
+}
 @media print{body{background:#fff;color:#000}main{max-width:none;padding:0}#alarm-box,#dashboard nav,.act,nav,input,select,button{display:none!important}article{break-inside:avoid;box-shadow:none;transform:none;border:1px solid #999}article .details[hidden]{display:block!important}}\n@media(prefers-reduced-motion:reduce){.cube{animation:none}article{transition:none}}
 section#syllabus-library{scroll-margin-top:18px}#list{scroll-margin-top:18px}</style></head><body><main>
 <header><div class="cube" aria-hidden="true"><i>!</i><i>31</i><i>!</i><i>31</i></div><h1>Aakhri Tareekh</h1></header><p>Never miss a last date. Exam, job and admission dates for students in Jammu and Kashmir.</p><p id="release-note" class="notice"><strong>Updated edition · 28 December 2026</strong><br>Detailed vacancy, category-wise posts, qualification, age limit, application dates, fees and selection information are now available inside each notification.</p>
@@ -53,12 +71,17 @@ const $=id=>document.getElementById(id);
 function esc(s){return String(s??"Not specified").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function notificationSyllabus(d){
  const title=d.title||"",board="https://jkssb.nic.in/Syllabus.html",ntaPG="https://exams.nta.ac.in/CUET-PG/";
- const syllabus=name=>SYLLABI.find(x=>x.title===name);
- if(title.includes("JEE Main")){const x=syllabus("JEE Main — Paper 1 (B.E./B.Tech)");return {label:"NTA JEE Main 2027 syllabus — Paper 1",url:"https://jeemain.nta.nic.in/document/syllabus-2027/",topics:x?x.topics:[],message:"The official NTA syllabus document is linked above."};}
- if(title.includes("UPSC Civil Services")){const x=syllabus("UPSC — Civil Services Examination");return {label:"Civil Services syllabus framework (Preliminary and Main)",url:"https://upsc.gov.in/revised-syllabus-and-scheme",topics:x?x.topics:[],message:"Consult UPSC's current examination notice and syllabus/scheme page for the applicable year."};}
- if(title.includes("CUET (PG)")){return {label:"CUET-PG syllabus is specific to the selected question-paper code",url:ntaPG,topics:[],message:"The applicable syllabus is determined by the CUET-PG question-paper code and target university programme. Select the exact code in the current NTA syllabus documents and verify that the target university accepts it. No generic subject outline is substituted here."};}
- if(title.includes("JKSSB")){const message=title.includes("Advertisement 13 of 2026")?"Advertisement No. 13 of 2026 states that the syllabus will be notified separately by JKSSB. No post-specific syllabus is inserted until the Board publishes it.":"A matching post-/advertisement-specific syllabus has not been confirmed in the official syllabus listing consulted for this entry. Do not rely on a generic JKSSB syllabus; use the exact item number and check the Board's post-specific syllabus notice.";return {label:"JKSSB post-specific syllabus — official publication required",url:board,topics:[],message};}
- return {label:"Official examination syllabus",url:d.url||board,topics:[],message:"A verified, year- and examination-specific syllabus has not been matched to this notification. The website will not substitute a generic or unverified topic list. Check the official notification and authority website for a separate syllabus publication."};
+ const byTitle=name=>SYLLABI.find(x=>x.title===name);
+ const pack=(name,label,url,message)=>{const x=byTitle(name);return {label,url,topics:x?x.topics:[],message};};
+ if(title.includes("JEE Main"))return pack("JEE Main — Paper 1 (B.E./B.Tech)","JEE Main 2027 — Physics, Chemistry and Mathematics topic-wise syllabus","https://jeemain.nta.nic.in/document/syllabus-2027/","Use the current NTA syllabus PDF to confirm exact unit inclusions.");
+ if(title.includes("UPSC Civil Services"))return pack("UPSC — Civil Services Examination","UPSC Civil Services — Preliminary and Main subject-wise syllabus","https://upsc.gov.in/revised-syllabus-and-scheme","This is the syllabus framework; verify the 2027 notification and current scheme.");
+ if(title.includes("CUET (PG)"))return {label:"CUET-PG syllabus: select the exact question-paper code",url:ntaPG,topics:[],message:"The syllabus is different for each test-paper code. Open the NTA syllabus documents, select the code required by the target university programme, and then use the code-specific subject syllabus. A generic topic list would be misleading."};
+ if(title.includes("Junior Engineer"))return pack("JKSSB — Junior Engineer (Civil / Mechanical)","JKSSB Junior Engineer — technical and common subject preparation topics",board,"The topic guide is a preparation aid. The exact discipline, post and advertisement syllabus issued by JKSSB takes precedence.");
+ if(title.includes("Junior Assistant")||title.includes("Junior Secretariat"))return pack("JKSSB — Junior Assistant / clerical posts","JKSSB Junior Assistant — general, reasoning, numerical and computer/clerical topics",board,"Use this topic guide for preparation only. Confirm the official post-specific syllabus and marks distribution from JKSSB.");
+ if(title.includes("JKSSB"))return pack("JKSSB — General syllabus areas","JKSSB recruitment — general awareness, J&K GK, reasoning and numerical ability",board,"A general preparation outline is shown because the exact post-wise syllabus must be checked against the relevant JKSSB advertisement. This is not a substitute for an official post-specific syllabus.");
+ if(title.includes("CUET (UG)"))return pack("CUET (UG) — Language, domain subjects and General Aptitude","CUET-UG — language, domain subjects and general aptitude","https://cuet.nta.nic.in/","Select the exact domain subject and verify the current NTA subject-wise syllabus.");
+ if(title.includes("NEET"))return pack("NEET (UG) — Medical entrance examination","NEET-UG — Physics, Chemistry and Biology","https://neet.nta.nic.in/","Confirm the applicable year-specific NMC/NTA syllabus before preparation.");
+ return {label:"Exam-specific syllabus not yet verified",url:d.url||board,topics:[],message:"A matching year- and examination-specific syllabus has not been verified for this notice. The official notification or authority syllabus page is linked; no unrelated topic list is being presented as authoritative."};
 }
 function show(){
  const now=new Date(),t=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),q=$("q").value.toLowerCase(),includeExpired=$("show-expired").checked;
@@ -90,7 +113,7 @@ function show(){
    <h4>4. Salary / financial information</h4><p>${esc(d.pay==="Not applicable"?"Not applicable to this examination/admission event; this is not a salaried recruitment post.":(d.pay||"Not stated in the available notice; consult the post-wise notification."))}</p>
    <h4>5. Examination pattern and selection</h4><p>${esc(d.selection||"The selection stages and examination scheme have not been confirmed in the available record. Check the official notification.")}</p>
    <h4>6. Complete syllabus and subject-wise topics</h4>
-   <p><strong>${esc(syllabus.label)}</strong></p>${syllabusHTML}
+   <p><strong>${esc(syllabus.label)}</strong></p><p class="status">Topic guide status: ${esc(syllabus.topics.length?"Preparation topic guide; verify the official year-/post-specific syllabus.":"Official subject-wise topics are not yet available in this page.")}</p>${syllabusHTML}
    <div class="act"><a class="b" href="${syllabus.url}" target="_blank" rel="noopener">Official syllabus / syllabus notices</a></div>
    <h4>7. Candidate action</h4><p>${esc(d.steps||"Read the complete official notice and follow the application instructions on the issuing authority's portal.")}</p>
    <h4>8. Important notes</h4><p class="notice">${esc(d.sourceNote||"Check the issuing authority's website for corrigenda, revised dates, eligibility clarifications and subsequent syllabus notices.")}</p>
