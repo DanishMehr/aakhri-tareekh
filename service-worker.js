@@ -1,4 +1,4 @@
-const CACHE_NAME = "aakhri-tareekh-shell-v1";
+const CACHE_NAME = "aakhri-tareekh-shell-v2";
 const CORE = ["./", "./index.html", "./manifest.json", "./icons/icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
