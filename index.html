@@ -18,7 +18,7 @@ header{display:flex;align-items:center;gap:22px;margin:10px 0 18px}h1{margin:0;t
 .cube i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.4rem;background:#b8410e;color:#fff;border:2px solid #ffd2a8;transform:translateZ(26px)}
 .cube i:nth-child(2){transform:rotateY(90deg) translateZ(26px);background:#8c300a}.cube i:nth-child(3){transform:rotateY(180deg) translateZ(26px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(26px);background:#8c300a}
 @keyframes turn{from{transform:rotateX(-20deg) rotateY(-325deg)}}
-.details{grid-column:1/-1;border-top:1px solid var(--line);margin-top:10px;padding:12px 4px 2px}.details h3{margin:0 0 8px}.details h4{margin:12px 0 4px}.details ul{padding-left:20px}.details li{margin:5px 0}.notice{padding:10px;border-left:3px solid var(--hot);background:var(--bg);border-radius:6px;font-size:.9rem} .details a{overflow-wrap:anywhere}.status{padding:8px 10px;background:var(--bg);border-radius:8px;font-size:.88rem}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;border:1px solid var(--line);padding:7px}#list{perspective:900px}
+.details{grid-column:1/-1;border-top:1px solid var(--line);margin-top:10px;padding:12px 4px 2px}.details h3{margin:0 0 8px}.details h4{margin:12px 0 4px}.details ul{padding-left:20px}.details li{margin:5px 0}.details h5{font-size:.98rem;margin:10px 0 3px}.syllabus-topics{border-left:3px solid var(--line);padding-left:12px;margin:8px 0}.syllabus-topics section{margin:8px 0 14px}.details h4{padding-top:5px;border-top:1px solid var(--line)}.notice{padding:10px;border-left:3px solid var(--hot);background:var(--bg);border-radius:6px;font-size:.9rem} .details a{overflow-wrap:anywhere}.status{padding:8px 10px;background:var(--bg);border-radius:8px;font-size:.88rem}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;border:1px solid var(--line);padding:7px}#list{perspective:900px}
 article{border:1px solid var(--line);border-radius:18px;margin-bottom:20px;box-shadow:0 7px 0 var(--line),0 18px 24px #0003;transform:rotateX(4deg);transition:transform .2s}
 article:hover,article:focus-within{transform:rotateX(0) translateY(-4px)}
 .n{align-self:start;background:var(--bg);border-radius:14px;padding:12px 2px;box-shadow:inset 0 3px 8px #0003}
@@ -51,6 +51,15 @@ const D=[
 const progressKey="aakhri-progress-v1";let progress={};try{progress=JSON.parse(localStorage.getItem(progressKey))||{}}catch(e){}
 const $=id=>document.getElementById(id);
 function esc(s){return String(s??"Not specified").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function notificationSyllabus(d){
+ const title=d.title||"",board="https://jkssb.nic.in/Syllabus.html",ntaPG="https://exams.nta.ac.in/CUET-PG/";
+ const syllabus=name=>SYLLABI.find(x=>x.title===name);
+ if(title.includes("JEE Main")){const x=syllabus("JEE Main — Paper 1 (B.E./B.Tech)");return {label:"NTA JEE Main 2027 syllabus — Paper 1",url:"https://jeemain.nta.nic.in/document/syllabus-2027/",topics:x?x.topics:[],message:"The official NTA syllabus document is linked above."};}
+ if(title.includes("UPSC Civil Services")){const x=syllabus("UPSC — Civil Services Examination");return {label:"Civil Services syllabus framework (Preliminary and Main)",url:"https://upsc.gov.in/revised-syllabus-and-scheme",topics:x?x.topics:[],message:"Consult UPSC's current examination notice and syllabus/scheme page for the applicable year."};}
+ if(title.includes("CUET (PG)")){const x=syllabus("CUET (PG) — Postgraduate entrance examination");return {label:"CUET-PG syllabus is specific to the selected question-paper code",url:ntaPG,topics:x?x.topics:[],message:"The applicable syllabus is determined by the CUET-PG question-paper code and target university programme. Select the exact code in the current NTA syllabus documents; a generic subject outline would be misleading."};}
+ if(title.includes("JKSSB")){const message=title.includes("Advertisement 13 of 2026")?"Advertisement No. 13 of 2026 states that the syllabus will be notified separately by JKSSB. No post-specific syllabus is inserted until the Board publishes it.":"A matching post-/advertisement-specific syllabus has not been confirmed in the official syllabus listing consulted for this entry. Do not rely on a generic JKSSB syllabus; use the exact item number and check the Board's post-specific syllabus notice.";return {label:"JKSSB post-specific syllabus — official publication required",url:board,topics:[],message};}
+ return {label:"Official examination syllabus",url:d.url||board,topics:[],message:"A verified, year- and examination-specific syllabus has not been matched to this notification. The website will not substitute a generic or unverified topic list. Check the official notification and authority website for a separate syllabus publication."};
+}
 function show(){
  const now=new Date(),t=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),q=$("q").value.toLowerCase(),includeExpired=$("show-expired").checked;
  const upcoming=D.filter(d=>Math.round((Date.parse(d.date)-t)/864e5)>=0).length,week=D.filter(d=>{const x=Math.round((Date.parse(d.date)-t)/864e5);return x>=0&&x<=7}).length;
@@ -61,7 +70,32 @@ function show(){
   const hay=Object.values(d).flat(3).join(" ").toLowerCase();
   const authority=$("authority-filter").value;const authMatch=authority==="All"||d.title.toUpperCase().includes(authority)||d.department.toUpperCase().includes(authority);if((n<0&&!includeExpired)||!hay.includes(q)||!authMatch||(type=="Saved"?!saved.includes(d.title):type!="All"&&type!=d.type))return"";
   const rows=(d.categoryRows||[]).length?`<h4>Category-wise vacancies</h4><div class="tablewrap"><table><thead><tr><th>Category</th><th>Posts</th></tr></thead><tbody>${d.categoryRows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div>`:"";
-  const panel=`<section class="details" id="detail-${i}"><h3>Complete notification details</h3><p class="status">${esc(d.status)}</p><h4>Recruitment / examination</h4><p><strong>Department / authority:</strong> ${esc(d.department)}</p><p><strong>Advertisement / total posts:</strong> ${esc(d.posts)}</p>${rows}<h4>Educational qualification</h4><p>${esc(d.qualification)}</p><h4>Age limit</h4><p>${esc(d.age)}</p><h4>Application dates</h4><p><strong>Application opens:</strong> ${esc(d.open)}</p><p><strong>Last date:</strong> ${esc(d.last)}</p><h4>Application fee</h4><p>${esc(d.fee)}</p><h4>Pay scale</h4><p>${esc(d.pay)}</p><h4>Selection procedure</h4><p>${esc(d.selection)}</p><h4>How to apply / candidate action</h4><p>${esc(d.steps)}</p><p class="notice">${esc(d.sourceNote)}</p><div class="act"><a class="b" href="${d.pdf}" target="_blank" rel="noopener">Official notification / bulletin</a><a class="b" href="${d.url}" target="_blank" rel="noopener">Official website</a></div></section>`;
+  const syllabus=notificationSyllabus(d);
+  const syllabusHTML=syllabus.topics.length
+   ? `<div class="syllabus-topics">${syllabus.topics.map(t=>`<section><h5>${esc(t[0])}</h5><p>${esc(t[1])}</p></section>`).join("")}</div>`
+   : `<p class="status">${esc(syllabus.message)}</p>`;
+  const panel=`<section class="details" id="detail-${i}">
+   <h3>Complete notification and examination details</h3>
+   <p class="status"><strong>Source status:</strong> ${esc(d.status||"Status not stated in the available record.")}</p>
+   <h4>1. Notification overview</h4>
+   <p><strong>Authority / department:</strong> ${esc(d.department||"Not stated in the available notice.")}</p>
+   <p><strong>Advertisement / examination:</strong> ${esc(d.title)}</p>
+   <p><strong>Vacancies / seats:</strong> ${esc(d.posts||"Not stated in the available notice.")}</p>${rows}
+   <h4>2. Eligibility and qualification</h4><p>${esc(d.qualification||"Eligibility details are not available in the extracted record. Consult the official notification before applying.")}</p>
+   <p><strong>Age requirement:</strong> ${esc(d.age||"Not stated in the available notice; verify the applicable rules and cut-off date.")}</p>
+   <h4>3. Application schedule and fee</h4>
+   <p><strong>Application opens / event date:</strong> ${esc(d.open||"Not stated")}</p>
+   <p><strong>Closing date:</strong> ${esc(d.last||"Not stated")}</p>
+   <p><strong>Application fee:</strong> ${esc(d.fee||"Not stated; check the official portal.")}</p>
+   <h4>4. Salary / financial information</h4><p>${esc(d.pay==="Not applicable"?"Not applicable to this examination/admission event; this is not a salaried recruitment post.":(d.pay||"Not stated in the available notice; consult the post-wise notification."))}</p>
+   <h4>5. Examination pattern and selection</h4><p>${esc(d.selection||"The selection stages and examination scheme have not been confirmed in the available record. Check the official notification.")}</p>
+   <h4>6. Complete syllabus and subject-wise topics</h4>
+   <p><strong>${esc(syllabus.label)}</strong></p>${syllabusHTML}
+   <div class="act"><a class="b" href="${syllabus.url}" target="_blank" rel="noopener">Official syllabus / syllabus notices</a></div>
+   <h4>7. Candidate action</h4><p>${esc(d.steps||"Read the complete official notice and follow the application instructions on the issuing authority's portal.")}</p>
+   <h4>8. Important notes</h4><p class="notice">${esc(d.sourceNote||"Check the issuing authority's website for corrigenda, revised dates, eligibility clarifications and subsequent syllabus notices.")}</p>
+   <div class="act"><a class="b" href="${d.pdf}" target="_blank" rel="noopener">Official notification / bulletin</a><a class="b" href="${d.url}" target="_blank" rel="noopener">Official authority website</a></div>
+  </section>`;
   return`<article class="${n<8?"soon":""}"><div class="n">${n||"Today"}<small>${n==1?"day left":n?"days left":""}</small></div><div><h2>${esc(d.title)}</h2><p>${new Date(d.date+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}</p><label style="display:block;font-size:.85rem;margin-top:7px">My application status<select data-progress="${i}" style="display:block;width:100%;font:inherit;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"><option value="Not started" ${(progress[d.title]||"Not started")==="Not started"?"selected":""}>Not started</option><option value="Preparing" ${progress[d.title]==="Preparing"?"selected":""}>Preparing documents</option><option value="Applied" ${progress[d.title]==="Applied"?"selected":""}>Application submitted</option><option value="Admit card" ${progress[d.title]==="Admit card"?"selected":""}>Admit card downloaded</option><option value="Completed" ${progress[d.title]==="Completed"?"selected":""}>Exam / process completed</option></select></label><div class="act"><button data-s="${i}" aria-pressed="${saved.includes(d.title)}">${saved.includes(d.title)?"Saved":"Save"}</button><button data-c="${i}">Add to calendar</button><a class="b" href="https://wa.me/?text=${encodeURIComponent(d.title+", "+d.date+". "+location.href)}">WhatsApp</a><button data-d="${i}" aria-expanded="true" aria-controls="detail-${i}">Hide details</button></div></div>${panel}</article>`
  }).join("")||"<p>No dates match. Clear the search or choose All.</p>";
 }
