@@ -58,7 +58,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(f){type=f}
  if(s){const k=D[s].title;saved=saved.includes(k)?saved.filter(x=>x!=k):[...saved,k];try{localStorage.setItem("s1-saved",JSON.stringify(saved))}catch(e){}}
  if(b.dataset.d!==undefined){const panel=$("detail-"+b.dataset.d);const opening=panel.hidden;panel.hidden=!opening;b.setAttribute("aria-expanded",String(opening));b.textContent=opening?"Hide details":"View complete details";return}
- if(c){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//AakhriTareekh//EN","BEGIN:VEVENT","UID:"+D[c][0]+"-"+c+"@aakhritareekh","DTSTAMP:20261228T000000Z","DTSTART;VALUE=DATE:"+D[c].date.replace(/-/g,""),"SUMMARY:"+D[c].title,"END:VEVENT","END:VCALENDAR"].join("\r\n")],{type:"text/calendar"}));a.download="deadline.ics";a.click();return}
+ if(c){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//AakhriTareekh//EN","BEGIN:VEVENT","UID:"+D[c].date+"-"+c+"@aakhritareekh","DTSTAMP:20261228T000000Z","DTSTART;VALUE=DATE:"+D[c].date.replace(/-/g,""),"SUMMARY:"+D[c].title,"END:VEVENT","END:VCALENDAR"].join("\r\n")],{type:"text/calendar"}));a.download="deadline.ics";a.click();return}
  show()});
 $("q").oninput=show;show();
 </script></body></html>
