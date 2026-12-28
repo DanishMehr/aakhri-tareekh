@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Aakhri Tareekh",
+  "short_name": "Aakhri Tareekh",
+  "description": "Track Jammu and Kashmir and national examination, recruitment and admission deadlines.",
+  "lang": "en-IN",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f3f7f6",
+  "theme_color": "#10302b",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
